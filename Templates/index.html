@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEURAL BUDGET MATRIX</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #030712;
+            --cyber-cyan: #00f2ff;
+            --cyber-pink: #ff007f;
+            --matrix-green: #39ff14;
+            --glass-panel: rgba(10, 15, 30, 0.7);
+            --border-glow: rgba(0, 242, 255, 0.2);
+            --text-neon: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--bg-deep);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(255, 0, 127, 0.1) 0, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(0, 242, 255, 0.1) 0, transparent 50%);
+            color: var(--text-neon);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            letter-spacing: 0.5px;
+        }
+
+        .cyber-dashboard {
+            width: 100%;
+            max-width: 540px;
+        }
+
+        .cyber-header {
+            margin-bottom: 35px;
+            text-align: center;
+            position: relative;
+        }
+
+        .cyber-header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin: 0 0 5px 0;
+            color: #fff;
+            text-shadow: 0 0 10px var(--cyber-cyan), 0 0 20px rgba(0, 242, 255, 0.5);
+        }
+
+        .cyber-header p {
+            color: var(--cyber-cyan);
+            text-transform: uppercase;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            opacity: 0.8;
+        }
+
+        .cyber-card {
+            background: var(--glass-panel);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 25px;
+            border-radius: 4px;
+            border: 1px solid var(--border-glow);
+            box-shadow: 0 0 25px rgba(0, 242, 255, 0.05);
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Sci-fi corner brackets decorative detail */
+        .cyber-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 10px; height: 10px;
+            border-top: 2px solid var(--cyber-cyan); border-left: 2px solid var(--cyber-cyan);
+        }
+        .cyber-card::after {
+            content: ''; position: absolute; bottom: 0; right: 0; width: 10px; height: 10px;
+            border-bottom: 2px solid var(--cyber-cyan); border-right: 2px solid var(--cyber-cyan);
+        }
+
+        .cyber-card h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin: 0 0 20px 0;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(0, 242, 255, 0.15);
+            padding-bottom: 10px;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 15px;
+            margin-bottom: 16px;
+        }
+
+        .input-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .input-wrapper label {
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--cyber-cyan);
+        }
+
+        input, select {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+            padding: 10px 14px;
+            background: rgba(0, 242, 255, 0.03);
+            border: 1px solid rgba(0, 242, 255, 0.2);
+            border-radius: 2px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--cyber-cyan);
+            background: rgba(0, 242, 255, 0.08);
+            box-shadow: 0 0 12px rgba(0, 242, 255, 0.3);
+        }
+
+        select option {
+            background: var(--bg-deep);
+            color: #fff;
+        }
+
+        .cyber-btn {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 14px;
+            border: 1px solid var(--cyber-cyan);
+            background: transparent;
+            color: var(--cyber-cyan);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            box-shadow: inset 0 0 10px rgba(0, 242, 255, 0.1);
+        }
+
+        .cyber-btn:hover {
+            background: var(--cyber-cyan);
+            color: var(--bg-deep);
+            box-shadow: 0 0 15px var(--cyber-cyan);
+        }
+
+        .cyber-btn-alt {
+            border-color: var(--cyber-pink);
+            color: var(--cyber-pink);
+            box-shadow: inset 0 0 10px rgba(255, 0, 127, 0.1);
+            margin-top: 5px;
+        }
+
+        .cyber-btn-alt:hover {
+            background: var(--cyber-pink);
+            color: #fff;
+            box-shadow: 0 0 15px var(--cyber-pink);
+        }
+
+        /* Dynamic Telemetry Feed Entries */
+        .telemetry-container {
+            margin-top: 20px;
+            border-top: 1px dashed rgba(0, 242, 255, 0.15);
+            padding-top: 15px;
+        }
+
+        .telemetry-node {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            background: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--cyber-pink);
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .telemetry-node .label {
+            font-weight: 500;
+            color: #cbd5e1;
+        }
+
+        .telemetry-node .value {
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            color: var(--cyber-pink);
+        }
+
+        /* Matrix / Terminal output wrapper */
+        .matrix-display {
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+            animation: glitchIn 0.4s ease forwards;
+        }
+
+        .matrix-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
+        }
+
+        .matrix-row:last-child {
+            border-bottom: none;
+        }
+
+        .matrix-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            color: #94a3b8;
+        }
+
+        .matrix-val {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .matrix-val.neon-glow {
+            color: var(--matrix-green);
+            text-shadow: 0 0 8px rgba(57, 255, 20, 0.6);
+        }
+
+        @keyframes glitchIn {
+            0% { opacity: 0; transform: scale(0.98); filter: hue-rotate(90deg); }
+            50% { opacity: 0.5; transform: scale(1.01); filter: none; }
+            100% { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="cyber-dashboard">
+    <div class="cyber-header">
+        <h1>Core.Calc // V3</h1>
+        <p>Quantum Ledger Input & Analysis Node</p>
+    </div>
+
+    <div class="cyber-card">
+        <h2>[01] Ingest Expense Data Vector</h2>
+        <div class="grid-layout">
+            <div class="input-wrapper">
+                <label for="expName">Vector ID / Tag</label>
+                <input type="text" id="expName" placeholder="SYS_RENT, UTILITIES...">
+            </div>
+            <div class="input-wrapper">
+                <label for="expAmount">Quantum Metric</label>
+                <input type="number" id="expAmount" placeholder="0000">
+            </div>
+        </div>
+        <button type="button" class="cyber-btn" onclick="addToDict()">Commit to Array</button>
+        
+        <div class="telemetry-container" id="listContainer" style="display: none;">
+            </div>
+    </div>
+
+    <div class="cyber-card">
+        <h2>[02] Runtime Parameter Context</h2>
+        
+        <div class="grid-layout" style="grid-template-columns: 1fr 1fr; margin-bottom: 20px;">
+            <div class="input-wrapper">
+                <label for="confirmation">Data Authentication</label>
+                <select id="confirmation">
+                    <option value="yes">VERIFIED_TRUE (Yes)</option>
+                    <option value="no">TERMINATE_THREAD (No)</option>
+                </select>
+            </div>
+
+            <div class="input-wrapper">
+                <label for="hasRoommates">Division Sub-Routine</label>
+                <select id="hasRoommates" onchange="toggleRoommates(this.value)">
+                    <option value="no">ISOLATED_NODE</option>
+                    <option value="yes">DISTRIBUTED_CLUSTER</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="input-wrapper" id="rmBlock" style="display: none; margin-bottom: 20px;">
+            <label for="roommatesCount">Active Node Cluster Size (Nodes)</label>
+            <input type="number" id="roommatesCount" value="1" min="1">
+        </div>
+
+        <button type="button" class="cyber-btn cyber-btn-alt" onclick="sendToPython()">Execute Logic Stream</button>
+    </div>
+
+    <div class="cyber-card" id="outputCard" style="display: none;">
+        <h2>[03] Synthesized Telemetry Result Matrix</h2>
+        <div class="matrix-display" id="resultLayout">
+            <div class="matrix-row">
+                <span class="matrix-label">Gross Consolidated Aggregate:</span>
+                <span class="matrix-val" id="aggTotal">$0.00</span>
+            </div>
+            <div class="matrix-row" id="splitRow" style="display: none;">
+                <span class="matrix-label">Per-Node Share Liability Matrix:</span>
+                <span class="matrix-val neon-glow" id="perCapitaTotal">$0.00</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let expenses_dict = {};
+
+    function addToDict() {
+        const name = document.getElementById('expName').value.trim();
+        const amount = document.getElementById('expAmount').value.trim();
+        if(!name || !amount) return;
+        
+        expenses_dict[name] = amount;
+        
+        const listContainer = document.getElementById('listContainer');
+        listContainer.style.display = 'block';
+        
+        const entry = document.createElement('div');
+        entry.className = 'telemetry-node';
+        entry.innerHTML = `<span class="label">// ${name.toUpperCase()}</span><span class="value">$${parseInt(amount).toLocaleString()}</span>`;
+        listContainer.appendChild(entry);
+
+        document.getElementById('expName').value = '';
+        document.getElementById('expAmount').value = '';
+    }
+
+    function toggleRoommates(val) {
+        document.getElementById('rmBlock').style.display = val === 'yes' ? 'block' : 'none';
+    }
+
+    function sendToPython() {
+        let payload = {
+            expenses: expenses_dict,
+            confirmation: document.getElementById('confirmation').value,
+            hasRoommates: document.getElementById('hasRoommates').value,
+            roommatesCount: document.getElementById('roommatesCount').value
+        };
+
+        fetch('/run-calculator', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        })
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById('outputCard').style.display = 'block';
+            document.getElementById('resultLayout').style.display = 'flex';
+            
+            if (data.results.total_expenses !== undefined) {
+                document.getElementById('aggTotal').innerText = `$${data.results.total_expenses.toFixed(2)}`;
+                
+                if (data.results.divided_expenses !== undefined) {
+                    document.getElementById('splitRow').style.display = 'flex';
+                    document.getElementById('perCapitaTotal').innerText = `$${data.results.divided_expenses.toFixed(2)}`;
+                } else {
+                    document.getElementById('splitRow').style.display = 'none';
+                }
+            } else {
+                document.getElementById('aggTotal').innerText = "STREAM_TERMINATED";
+                document.getElementById('splitRow').style.display = 'none';
+            }
+        });
+    }
+</script>
+</body>
+</html>
